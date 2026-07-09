@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Stationery  Premium Tools for Creators & Dreamers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <style>
+    /* 1. Flip Button Styles */
+    .flip-btn-wrapper {
+      perspective: 1000px;
+      display: inline-block;
+      vertical-align: middle;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .flip-btn {
+      width: 100%;
+      height: 44px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .flip-btn-wrapper:hover .flip-btn {
+      transform: rotateX(-90deg);
+    }
+    .flip-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      border-radius: 4px;
+    }
+    .flip-front {
+      background-color: #333333;
+      color: #ffffff;
+      transform: rotateX(0deg) translateZ(22px);
+      border: 1px solid #333333;
+    }
+    .flip-back {
+      background-color: #C0161C;
+      color: #ffffff;
+      transform: rotateX(90deg) translateZ(22px);
+    }
+
+    /* Hero Button Adjustments */
+    .hero-flip-wrapper {
+      width: 240px;
+      margin: 15px auto 0 auto;
+    }
+    .hero-flip-wrapper .flip-front {
+      background: transparent;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+    }
+    .hero-flip-wrapper .flip-back {
+      background: #ffffff;
+      color: #333333;
+    }
+
+    /* 2. 3D Delivery Truck Animation Overlay */
+    #delivery-animation-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .truck-container {
+      position: absolute;
+      left: -300px; /* Start outside screen */
+      display: flex;
+      align-items: center;
+      font-size: 70px; /* Big Size */
+      filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.5));
+      transform: style preserve-3d;
+    }
+
+    /* CSS Animation for driving across screen */
+    @keyframes driveAcross {
+      0% { left: -300px; transform: scale(0.8) rotateY(0deg); }
+      50% { transform: scale(1.1) rotateY(-5deg); }
+      100% { left: 110%; transform: scale(0.8) rotateY(0deg); }
+    }
+
+    .run-truck {
+      animation: driveAcross 2.2s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+    }
+
+    .package-box {
+      font-size: 30px;
+      margin-left: -20px;
+      margin-top: 20px;
+      animation: bounce 0.4s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="delivery-animation-overlay">
+  <div class="truck-container" id="truck-actor">
+    <i class="fas fa-truck-moving" style="color: #C0161C;"></i>
+    <i class="fas fa-box package-box" style="color: #E8A000;"></i>
+  </div>
+</div>
+
+<div id="nav-container"></div>
+<div id="cart-container"></div>
+<div id="search-container"></div>
+
+<section class="hero home-hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/00.png'); background-size: cover; background-position: center center; background-repeat: no-repeat; text-align: center; display: grid; place-items: center;">
+  <h1 class="hero-title">Premium Tools for Creators &amp; Dreamers</h1>
+  <p class="hero-text">Explore high-quality markers, signature smooth ballpoints, and office essential stationery engineered by Universal Stationery to let your ideas flow effortlessly.</p>
+  
+  <div class="flip-btn-wrapper hero-flip-wrapper">
+    <a href="pens.html" style="text-decoration: none;">
+      <div class="flip-btn">
+        <div class="flip-side flip-front">Shop Current Offers</div>
+        <div class="flip-side flip-back">Explore Now <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="page-section" style="padding-bottom: 0;">
+  <div class="section-heading">
+    <h2>Trending &amp; Favorites</h2>
+    <div class="heading-line"></div>
+  </div>
+  <div class="products-grid" id="trending-grid"></div>
+</section>
+
+<div class="page-section">
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon"></div>
+      <div class="feature-title">Premium Materials</div>
+      <div class="feature-desc">Long-lasting builds and carefully formulated non-toxic ink safe for children and creators alike.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"></div>
+      <div class="feature-title">Ultra-Smooth Glide</div>
+      <div class="feature-desc">Engineered to ensure crisp lines and structural feedback optimized for professional handwriting.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"></div>
+      <div class="feature-title">Secure Handling</div>
+      <div class="feature-desc">Fast localized nationwide shipping routes bundled with hassle-free damaged item replacement policy.</div>
+    </div>
+  </div>
+
+  <div class="section-heading" style="margin-top:16px;">
+    <h2>Shop by Category</h2>
+    <div class="heading-line"></div>
+  </div>
+  <div class="category-grid">
+    <a href="markers.html" class="category-card" style="background:#090909; border:2px solid var(--red); color:white; border-radius:10px; padding:32px 20px; text-align:center; text-decoration:none; transition:transform 0.2s, box-shadow 0.2s; display:block;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 20px 40px rgba(192,22,28,0.25)'" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+      <div style="font-size:48px;margin-bottom:10px;"></div>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:15px;">Markers &amp; Highlighters</div>
+      <img src="images/01.png" alt="Markers & Highlighters" class="category-card-image" />
+    </a>
+    <a href="pens.html" class="category-card" style="background:#090909; border:2px solid var(--red); color:white; border-radius:10px; padding:32px 20px; text-align:center; text-decoration:none; transition:transform 0.2s, box-shadow 0.2s; display:block;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+      <div style="font-size:48px;margin-bottom:10px;"></div>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:15px;">Pens &amp; Ballpoints</div>
+      <img src="images/03.png" alt="Pens & Ballpoints" class="category-card-image" />
+    </a>
+    <a href="pencils.html" class="category-card" style="background:#090909; border:2px solid var(--red); color:white; border-radius:10px; padding:32px 20px; text-align:center; text-decoration:none; transition:transform 0.2s, box-shadow 0.2s; display:block;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 20px 40px rgba(184,122,0,0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+      <div style="font-size:48px;margin-bottom:10px;"></div>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:15px;">Pencils &amp; Art</div>
+      <img src="images/07.png" alt="Pencils & Art" class="category-card-image" />
+    </a>
+    <a href="office.html" class="category-card" style="background:#090909; border:2px solid var(--red); color:white; border-radius:10px; padding:32px 20px; text-align:center; text-decoration:none; transition:transform 0.2s, box-shadow 0.2s; display:block;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 20px 40px rgba(0,80,128,0.25)'" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+      <div style="font-size:48px;margin-bottom:10px;"></div>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:15px;">Office Essentials</div>
+
+      <img src="images/04.png" alt="Office Essentials" class="category-card-image" />
+    </a>
+  </div>
+
+  <div class="section-heading">
+    <h2>What Our Customers Say</h2>
+    <div class="heading-line"></div>
+  </div>
+  <div class="testimonial-grid">
+    <div style="background:#f9f9f9;border-radius:8px;padding:24px;border-left:4px solid var(--red);">
+      <div style="font-size:20px;color:#FFB300;margin-bottom:8px;"></div>
+      <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:12px;">"The ballpoint pens are incredibly smooth. I use them every day for my notes and they never skip! For Me its 5 Stars"</p>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:13px;">Ayesha K.</div>
+      <div style="font-size:12px;color:#999;">Lahore, Pakistan</div>
+    </div>
+    <div style="background:#f9f9f9;border-radius:8px;padding:24px;border-left:4px solid var(--red);">
+      <div style="font-size:20px;color:#FFB300;margin-bottom:8px;"></div>
+      <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:12px;">"Bulk ordered markers for our school. Amazing quality and delivery was right on time. Will order again!For me its A Incredible 5 stars"</p>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:13px;">Usman R.</div>
+      <div style="font-size:12px;color:#999;">Karachi, Pakistan</div>
+    </div>
+    <div style="background:#f9f9f9;border-radius:8px;padding:24px;border-left:4px solid var(--red);">
+      <div style="font-size:20px;color:#FFB300;margin-bottom:8px;"></div>
+      <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:12px;">"Love the fountain pen. It writes beautifully and the ink flow is consistent. Great value for the price.For Me Its A Solid 4 Stars"</p>
+      <div style="font-family:var(--font-head);font-weight:700;font-size:13px;">Fatima S.</div>
+      <div style="font-size:12px;color:#999;">Islamabad, Pakistan</div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-container"></div>
+
+<script src="partials.js"></script>
+<script src="app.js"></script>
+<script>
+  // Inject partials
+  document.getElementById('nav-container').innerHTML = getNavHTML('home');
+  document.getElementById('cart-container').innerHTML = getCartHTML();
+  document.getElementById('search-container').innerHTML = getSearchHTML();
+  document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+  // Trending products
+  const trending = [
+    { name: ' Ballpoint Pen (Box of 12)', brand: 'UNIVERSAL', price: 190, oldPrice: 200, badge: '5% OFF', icon: '' },
+    { name: ' Marker', brand: 'UNIVERSAL', price: 190, oldPrice: 200, badge: '5% OFF', icon: '' },
+    { name: ' Graphite Pencils', brand: 'UNIVERSAL', price: 215, icon: '' },
+    { name: 'Fountain Pen', brand: 'UNIVERSAL', price: 665, oldPrice: 700, badge: 'Hot Sale', icon: '' },
+  ];
+
+  document.getElementById('trending-grid').innerHTML = trending.map((p, i) => `
+    <div class="product-card">
+      ${p.badge ? `<div class="product-badge ${p.badge==='Hot Sale'?'hot':''}">${p.badge}</div>` : ''}
+     
+
+   <div class="product-img">
+    <img src="${
+      i == 0 ? 'images/pic1.jpeg' :
+      i == 1 ? 'images/pic 2.jpeg' :
+      i == 2 ? 'images/pic 3.jpeg' :
+               'images/pic4.jpeg'
+    }" alt="${p.name}" style="width:100%; height:220px; object-fit:contain;">
+</div>
+
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">
+          <span class="price-current">Rs.${p.price.toFixed(2)}</span>
+          ${p.oldPrice ? `<span class="price-old">Rs.${p.oldPrice.toFixed(2)}</span>` : ''}
+        </div>
+        
+        <div class="flip-btn-wrapper" onclick="triggerDeliveryAnimation(this, '${p.name}', ${p.price}, '${p.icon}')">
+          <div class="flip-btn">
+            <div class="flip-side flip-front">Add to Cart</div>
+            <div class="flip-side flip-back"><i class="fas fa-shopping-cart" style="margin-right: 6px;"></i> Dispatch</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `).join('');
+
+  // Function to run truck animation and then add to cart
+  function triggerDeliveryAnimation(buttonElement, name, price, icon) {
+    const overlay = document.getElementById('delivery-animation-overlay');
+    const truck = document.getElementById('truck-actor');
+    
+    // Display the overlay background
+    overlay.style.display = 'flex';
+    // Add the CSS class to run the truck animation
+    truck.classList.add('run-truck');
+    
+    // Once truck finishes driving across (2.2 seconds)
+    setTimeout(() => {
+      // Hide animation overlay
+      overlay.style.display = 'none';
+      truck.classList.remove('run-truck');
+      
+      // Call the actual cart system function from app.js
+      handleAddToCart(buttonElement, { name: name, price: price, icon: icon });
+    }, 2200);
+  }
+</script>
+</body>
+</html>

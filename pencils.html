@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pencils & Art – Universal Stationery</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .flip-btn-wrapper {
+      perspective: 1000px;
+      display: inline-block;
+      vertical-align: middle;
+      width: 100%;
+      margin-top: auto;
+    }
+    .flip-btn {
+      width: 100%;
+      height: 44px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .flip-btn-wrapper:hover .flip-btn {
+      transform: rotateX(-90deg);
+    }
+    .flip-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      border-radius: 4px;
+    }
+    .page-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('images/07.png') no-repeat center center;
+      background-size: cover;
+      color: #ffffff;
+      padding: 90px 20px;
+      text-align: center;
+    }
+    .page-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    .page-hero p {
+      font-size: 1.1rem;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    .flip-front {
+      background-color: #333333;
+      color: #ffffff;
+      transform: rotateX(0deg) translateZ(22px);
+      border: 1px solid #333333;
+    }
+    .flip-back {
+      background-color: #C0161C;
+      color: #ffffff;
+      transform: rotateX(90deg) translateZ(22px);
+    }
+    #delivery-animation-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .truck-container {
+      position: absolute;
+      left: -300px;
+      display: flex;
+      align-items: center;
+      font-size: 70px;
+      filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.5));
+      transform-style: preserve-3d;
+    }
+    @keyframes driveAcross {
+      0% { left: -300px; transform: scale(0.8) rotateY(0deg); }
+      50% { transform: scale(1.1) rotateY(-5deg); }
+      100% { left: 110%; transform: scale(0.8) rotateY(0deg); }
+    }
+    .run-truck {
+      animation: driveAcross 2.2s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+    }
+    .package-box {
+      font-size: 30px;
+      margin-left: -20px;
+      margin-top: 20px;
+      animation: bounce 0.4s infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="delivery-animation-overlay">
+  <div class="truck-container" id="truck-actor">
+    <i class="fas fa-truck-moving" style="color: #C0161C;"></i>
+    <i class="fas fa-box package-box" style="color: #E8A000;"></i>
+  </div>
+</div>
+
+<div id="nav-container"></div>
+<div id="cart-container"></div>
+<div id="search-container"></div>
+
+<div class="page-hero">
+  <h1>Pencils &amp; Art</h1>
+  <p>From sketching to shading — tools built for every artist</p>
+</div>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Home</a> &rsaquo; Pencils &amp; Art
+  </div>
+</div>
+
+<div class="page-section">
+  <div class="filter-bar">
+    <label>Filter by Category:</label>
+    <select onchange="filterProducts(this.value)">
+      <option value="all">All Products</option>
+      <option value="graphite">Graphite Pencils</option>
+      <option value="colored">Colored Pencils</option>
+      <option value="charcoal">Charcoal</option>
+      <option value="mechanical">Mechanical</option>
+    </select>
+    <label>Brand:</label>
+    <select onchange="filterByBrand(this.value)">
+      <option value="all">All Brands</option>
+      <option value="Faber-Castell">Faber-Castell</option>
+      <option value="Cello">Cello</option>
+      <option value="Staples">Staples</option>
+      <option value="Universal">Universal</option>
+      <option value="Camlin">Camlin</option>
+    </select>
+    <label style="margin-left:auto;">Sort:</label>
+    <select onchange="sortProducts(this.value)">
+      <option value="default">Featured</option>
+      <option value="price-low">Price: Low to High</option>
+      <option value="price-high">Price: High to Low</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<div id="footer-container"></div>
+
+<script src="partials.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('nav-container').innerHTML = getNavHTML('pencils');
+  document.getElementById('cart-container').innerHTML = getCartHTML();
+  document.getElementById('search-container').innerHTML = getSearchHTML();
+  document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+  const allProducts = [
+    { name: 'Velvet Finish Graphite Pencils (Set of 12)', brand: 'Faber-Castell', price: 215, icon: '', type: 'graphite' },
+    { name: 'Color Pencil Set – 24 Shades', brand: 'Staples', price: 380, oldPrice: 420, badge: '10% OFF', icon: '', type: 'colored' },
+    { name: 'Artist Charcoal Sticks Pack', brand: 'Cello', price: 290, icon: '', type: 'charcoal' },
+    { name: 'Mechanical Pencil 0.5mm (Pack of 3)', brand: 'Universal', price: 175, icon: '', type: 'mechanical' },
+    { name: 'Watercolor Pencils – 36 Colors', brand: 'Camlin', price: 640, oldPrice: 720, badge: 'Hot Sale', icon: '', type: 'colored' },
+    { name: 'Sketch Pencil HB/2B/4B/6B Set', brand: 'Faber-Castell', price: 310, icon: '', type: 'graphite' },
+    { name: 'Fine Charcoal Drawing Set', brand: 'Staples', price: 450, badge: 'New', icon: '', type: 'charcoal' },
+    { name: 'Mechanical Pencil 0.7mm Lead Box', brand: 'Cello', price: 220, icon: '', type: 'mechanical' },
+    { name: 'Professional Colored Pencils – 48 Set', brand: 'Universal', price: 950, badge: 'Premium', icon: '', type: 'colored' },
+    { name: 'Graphite Block Artist Grade', brand: 'Camlin', price: 180, icon: '', type: 'graphite' },
+    { name: 'Willow Charcoal Vine Sticks', brand: 'Faber-Castell', price: 260, icon: '', type: 'charcoal' },
+    { name: 'Auto Mechanical Pencil 0.3mm', brand: 'Staples', price: 395, oldPrice: 440, badge: '10% OFF', icon: '', type: 'mechanical' },
+  ];
+
+  let currentProducts = [...allProducts];
+  let selectedBrand = 'all';
+
+  function renderProducts(products) {
+  document.getElementById('products-grid').innerHTML = products.map((p, i) => `
+    <div class="product-card">
+
+      ${p.badge ? `<div class="product-badge ${p.badge === 'Hot Sale' || p.badge === 'Premium' ? 'hot' : ''}">${p.badge}</div>` : ''}
+
+      <div class="product-img">
+        <img src="${
+          i === 0 ? 'images/A.PNG' :
+          i === 1 ? 'images/B.PNG' :
+          i === 2 ? 'images/C.PNG' :
+          i === 3 ? 'images/D.PNG' :
+          i === 4 ? 'images/E.PNG' :
+          i === 5 ? 'images/F.PNG' :
+          i === 6 ? 'images/G.PNG' :
+          i === 7 ? 'images/H.PNG' :
+          i === 8 ? 'images/I.PNG' :
+          i === 9 ? 'images/J.PNG' :
+          i === 10 ? 'images/K.PNG' :
+          i === 11 ? 'images/L.PNG' :
+          'images/A.PNG'
+        }"
+        alt="${p.name}"
+        style="width:100%; height:220px; object-fit:contain;">
+      </div>
+
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+
+        <div class="product-name">${p.name}</div>
+
+        <div class="product-price">
+          <span class="price-current">Rs.${p.price.toFixed(2)}</span>
+          ${p.oldPrice ? `<span class="price-old">Rs.${p.oldPrice.toFixed(2)}</span>` : ''}
+        </div>
+
+        <div class="flip-btn-wrapper" onclick="triggerDeliveryAnimation(this, '${escapeForJs(p.name)}', ${p.price}, '${escapeForJs(p.icon)}')">
+          <div class="flip-btn">
+            <div class="flip-side flip-front">Add to Cart</div>
+            <div class="flip-side flip-back"><i class="fas fa-shopping-cart" style="margin-right: 6px;"></i> Dispatch</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `).join('');
+}
+
+  function triggerDeliveryAnimation(buttonElement, name, price, icon) {
+    const overlay = document.getElementById('delivery-animation-overlay');
+    const truck = document.getElementById('truck-actor');
+    
+    overlay.style.display = 'flex';
+    truck.classList.add('run-truck');
+    
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      truck.classList.remove('run-truck');
+      handleAddToCart(buttonElement, { name: name, price: price, icon: icon });
+    }, 2200);
+  }
+
+  function filterProducts(type) {
+    if (type === 'all') {
+      currentProducts = selectedBrand === 'all' ? [...allProducts] : allProducts.filter(p => p.brand === selectedBrand);
+    } else {
+      currentProducts = selectedBrand === 'all' ? allProducts.filter(p => p.type === type) : allProducts.filter(p => p.type === type && p.brand === selectedBrand);
+    }
+    renderProducts(currentProducts);
+  }
+
+  function filterByBrand(brand) {
+    selectedBrand = brand;
+    currentProducts = brand === 'all' ? [...allProducts] : allProducts.filter(p => p.brand === brand);
+    renderProducts(currentProducts);
+  }
+
+  function sortProducts(val) {
+    const sorted = [...currentProducts];
+    if (val === 'price-low') sorted.sort((a,b) => a.price - b.price);
+    else if (val === 'price-high') sorted.sort((a,b) => b.price - a.price);
+    else if (val === 'name') sorted.sort((a,b) => a.name.localeCompare(b.name));
+    renderProducts(sorted);
+  }
+
+  renderProducts(allProducts);
+</script>
+</body>
+</html>      

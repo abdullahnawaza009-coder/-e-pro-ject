@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Products – Universal Stationery</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .compare-hero {
+      background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(24,0,0,0.85)), url('images/02.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 90px 24px;
+      text-align: center;
+      color: var(--white);
+    }
+    .compare-hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .compare-hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.88);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .compare-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(192,22,28,0.18);
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    .compare-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(192,22,28,0.25);
+    }
+    .compare-card:hover::before {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .compare-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .compare-selector-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px;
+      color: var(--white);
+    }
+    .compare-selector-card label {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .compare-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--surface-alt);
+      color: var(--white);
+      margin-bottom: 18px;
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+    .selected-compare-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 18px;
+      min-height: 180px;
+      color: var(--white);
+    }
+    .selected-compare-card h4 {
+      font-family: var(--font-head);
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+    .selected-compare-card p,
+    .selected-compare-card li {
+      color: var(--gray-text);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .compare-note {
+      margin-top: 14px;
+      color: var(--gray-text);
+      font-size: 13px;
+    }
+    .compare-card h3 {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    .compare-card p,
+    .compare-card li {
+      color: var(--gray-text);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .compare-card ul {
+      margin-top: 14px;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+    .compare-card .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      font-family: var(--font-head);
+      font-weight: 700;
+      color: var(--red);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 32px;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 18px 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      color: #222222;
+      text-align: left;
+      font-size: 14px;
+    }
+    .compare-table th {
+      background: rgba(240, 240, 240, 0.95);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+    }
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    .compare-table td:nth-child(1) {
+      color: var(--text);
+      font-family: var(--font-head);
+      font-weight: 700;
+      width: 260px;
+    }
+    .compare-table td span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .compare-table td span.badge {
+      background: rgba(192,22,28,0.14);
+      color: var(--red);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .login-section {
+      margin-top: 48px;
+      padding: 32px 0 0;
+    }
+    .login-card {
+      background: rgba(20,20,20,0.95);
+      border: 1px solid rgba(255,80,80,0.25);
+      border-radius: 18px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 15%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 18%),
+                  radial-gradient(circle at 85% 20%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 16%),
+                  radial-gradient(circle at 25% 70%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 20%),
+                  radial-gradient(circle at 80% 75%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 18%);
+      opacity: 0.85;
+      pointer-events: none;
+      animation: foam-float 8s ease-in-out infinite;
+    }
+    .login-card h3 {
+      font-family: var(--font-head);
+      font-size: 22px;
+      margin-bottom: 18px;
+      color: var(--white);
+    }
+    .login-card label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .login-card input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--white);
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .login-card button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 16px 28px rgba(192,22,28,0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .login-card button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 36px rgba(192,22,28,0.32);
+    }
+    .login-note {
+      margin-top: 16px;
+      color: #d0d0d0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    @media (max-width: 980px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-table {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="nav-container"></div>
+<div id="cart-container"></div>
+<div id="search-container"></div>
+
+<section class="compare-hero">
+  <h1>Compare Your Favorite Stationery</h1>
+  <p>Choose the right tools for work, school, or creativity with direct side-by-side comparisons of pens, markers, pencils, and office essentials in a bold black & red product experience.</p>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h3>Ballpoint Pens</h3>
+      <p>Smooth writing, long-lasting ink, and a modern grip built for everyday use.</p>
+      <ul>
+        <li>Quick-dry ink</li>
+        <li>Comfort grip</li>
+        <li>Pack of 12</li>
+      </ul>
+      <div class="tag"><i class="fas fa-check"></i> Best for daily notes</div>
+    </div>
+    <div class="compare-card">
+      <h3>Markers & Highlighters</h3>
+      <p>Bright color saturation and reliable lines ideal for projects, presentations, and labels.</p>
+      <ul>
+        <li>Strong pigment</li>
+        <li>Low-odor formula</li>
+        <li>Durable tips</li>
+      </ul>
+      <div class="tag"><i class="fas fa-check"></i> Best for bold visuals</div>
+    </div>
+    <div class="compare-card">
+      <h3>Pencils & Art</h3>
+      <p>Versatile graphite and color pencils engineered to help every sketch, draft, and study note shine.</p>
+      <ul>
+        <li>Soft to medium leads</li>
+        <li>Smooth shading</li>
+        <li>Precision points</li>
+      </ul>
+      <div class="tag"><i class="fas fa-check"></i> Best for sketching</div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" style="padding-top: 20px;">
+  <div class="section-heading">
+    <h2>Choose what to compare</h2>
+    <div class="heading-line"></div>
+  </div>
+  <div class="compare-selector-grid">
+    <div class="compare-selector-card">
+      <label for="compare-select-a">Select product A</label>
+      <select id="compare-select-a" class="compare-select" onchange="renderSelectedCompare()"></select>
+      <div class="selected-compare-card" id="compare-card-a"></div>
+    </div>
+    <div class="compare-selector-card">
+      <label for="compare-select-b">Select product B</label>
+      <select id="compare-select-b" class="compare-select" onchange="renderSelectedCompare()"></select>
+      <div class="selected-compare-card" id="compare-card-b"></div>
+    </div>
+  </div>
+</section>
+
+<div class="page-section">
+  <div class="section-heading">
+    <h2>Product Comparison</h2>
+    <div class="heading-line"></div>
+  </div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th id="compare-header-a">Product A</th>
+        <th id="compare-header-b">Product B</th>
+      </tr>
+    </thead>
+    <tbody id="compare-table-body"></tbody>
+  </table>
+</div>
+
+<section class="page-section login-section">
+  <div class="section-heading">
+    <h2>Login to continue</h2>
+    <div class="heading-line"></div>
+  </div>
+  <div class="login-card">
+    <h3>Sign in with your Universal Stationery account</h3>
+    <form id="compareLoginForm">
+      <label for="loginEmail">Email address</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" required />
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" required />
+      <button type="submit">Login</button>
+      <div id="loginMessage" class="login-note" style="display:none;"></div>
+    </form>
+  </div>
+</section>
+
+<div id="footer-container"></div>
+
+<script src="partials.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('nav-container').innerHTML = getNavHTML('compare');
+  document.getElementById('cart-container').innerHTML = getCartHTML();
+  document.getElementById('search-container').innerHTML = getSearchHTML();
+  document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+  const compareOptions = [
+    {
+      id: 'reynolds-ballpoint',
+      name: 'Reynolds Ballpoint Pen',
+      brand: 'Reynolds',
+      use: 'Everyday writing & office',
+      ink: 'Gel ball - smooth flow',
+      best: 'Office paperwork',
+      finish: 'Matte barrel with grip',
+      price: 'Rs. 85 - Rs. 150',
+      rating: '4.8 / 5',
+      warranty: '1 Year',
+      description: 'Smooth writing, long-lasting ink, and a modern grip built for everyday office use. Reynolds pens are trusted by professionals.',
+      features: ['Quick-dry ink', 'Comfort grip design', 'Pack of 10 available', 'Leak-proof cap', 'International standard']
+    },
+    {
+      id: 'cello-marker',
+      name: 'Cello Marker Set',
+      brand: 'Cello',
+      use: 'Highlighting, art & design',
+      ink: 'Alcohol-based pigment',
+      best: 'Creative work & presentations',
+      finish: 'Glossy plastic body',
+      price: 'Rs. 180 - Rs. 350',
+      rating: '4.7 / 5',
+      warranty: '2 Years',
+      description: 'Bright color saturation and reliable lines ideal for projects, presentations, whiteboards, and creative labeling.',
+      features: ['12+ vibrant colors', 'Low-odor formula', 'Durable chisel tips', 'Fade-resistant', 'Water-based option']
+    },
+    {
+      id: 'faber-pencil',
+      name: 'Faber-Castell Pencil Set',
+      brand: 'Faber-Castell',
+      use: 'Sketching, drawing & notes',
+      ink: 'Premium graphite',
+      best: 'Art, architecture & school',
+      finish: 'Wood + premium varnish',
+      price: 'Rs. 215 - Rs. 450',
+      rating: '4.9 / 5',
+      warranty: 'Lifetime quality',
+      description: 'Versatile premium graphite and color pencils engineered for professionals. Smooth shading and precision points for every creative need.',
+      features: ['12-grade graphite range', 'Soft to hard leads', 'Smooth shading', 'Break-resistant core', 'Artist-approved']
+    },
+    {
+      id: 'staples-gel-pen',
+      name: 'Staples Premium Gel Pen',
+      brand: 'Staples',
+      use: 'Precision writing',
+      ink: 'Gel - ultra smooth',
+      best: 'Detailed writing & technical work',
+      finish: 'Metallic body',
+      price: 'Rs. 95 - Rs. 180',
+      rating: '4.6 / 5',
+      warranty: '6 Months',
+      description: 'Premium gel pens with ultra-smooth ink flow. Perfect for signatures, detailed writing, and technical documentation.',
+      features: ['Consistent ink flow', 'Fine 0.7mm tip', 'Ergonomic design', 'Fade-proof ink', 'Multiple color options']
+    },
+    {
+      id: 'camlin-colors',
+      name: 'Camlin Color Pencil Set',
+      brand: 'Camlin',
+      use: 'Coloring & illustration',
+      ink: 'Wax-based pigment',
+      best: 'Children\'s art & illustration',
+      finish: 'Natural wood',
+      price: 'Rs. 180 - Rs. 420',
+      rating: '4.5 / 5',
+      warranty: 'Safe & non-toxic',
+      description: 'Child-safe color pencils with vibrant, blendable pigments. Perfect for children\'s creative projects and professional illustration.',
+      features: ['24-48 color options', 'Non-toxic formula', 'Blendable pigments', 'Smooth texture', 'School-approved']
+    },
+    {
+      id: 'pilot-fountain',
+      name: 'Pilot Fountain Pen',
+      brand: 'Pilot',
+      use: 'Professional & formal writing',
+      ink: 'Premium fountain ink',
+      best: 'Business correspondence & calligraphy',
+      finish: 'Polished metal',
+      price: 'Rs. 380 - Rs. 650',
+      rating: '4.9 / 5',
+      warranty: '2 Years',
+      description: 'Premium fountain pen with superior ink flow control. Ideal for formal writing, signatures, and professional calligraphy work.',
+      features: ['Refillable design', 'Multiple nib sizes', 'Smooth ink delivery', 'Prestigious styling', 'Import quality']
+    }
+  ];
+
+  function renderSelectedCompare() {
+    const selectA = document.getElementById('compare-select-a');
+    const selectB = document.getElementById('compare-select-b');
+    const productA = compareOptions.find(item => item.id === selectA.value) || compareOptions[0];
+    const productB = compareOptions.find(item => item.id === selectB.value) || compareOptions[1];
+
+    document.getElementById('compare-header-a').textContent = productA.name;
+    document.getElementById('compare-header-b').textContent = productB.name;
+
+    const body = document.getElementById('compare-table-body');
+    body.innerHTML = `
+      <tr><td><strong>Brand</strong></td><td><span class="badge" style="background:var(--red);">${productA.brand}</span></td><td><span class="badge" style="background:var(--red);">${productB.brand}</span></td></tr>
+      <tr><td><strong>Primary use</strong></td><td>${productA.use}</td><td>${productB.use}</td></tr>
+      <tr><td><strong>Ink/lead type</strong></td><td><span class="badge">${productA.ink}</span></td><td><span class="badge">${productB.ink}</span></td></tr>
+      <tr><td><strong>Best for</strong></td><td>${productA.best}</td><td>${productB.best}</td></tr>
+      <tr><td><strong>Finish</strong></td><td>${productA.finish}</td><td>${productB.finish}</td></tr>
+      <tr><td><strong>Price range</strong></td><td>${productA.price}</td><td>${productB.price}</td></tr>
+      <tr><td><strong>Warranty</strong></td><td>${productA.warranty}</td><td>${productB.warranty}</td></tr>
+      <tr><td><strong>Customer rating</strong></td><td>⭐ ${productA.rating}</td><td>⭐ ${productB.rating}</td></tr>
+    `;
+
+    document.getElementById('compare-card-a').innerHTML = `
+      <div style="margin-bottom:12px;"><span class="badge" style="background:var(--red);padding:6px 12px;border-radius:20px;font-size:12px;">Brand: ${productA.brand}</span></div>
+      <h4>${productA.name}</h4>
+      <p>${productA.description}</p>
+      <ul>${productA.features.map(f => `<li>✓ ${f}</li>`).join('')}</ul>
+      <div class="tag" style="margin-top:12px;"><i class="fas fa-star" style="color:gold;"></i> Rating: ${productA.rating}</div>
+    `;
+    document.getElementById('compare-card-b').innerHTML = `
+      <div style="margin-bottom:12px;"><span class="badge" style="background:var(--red);padding:6px 12px;border-radius:20px;font-size:12px;">Brand: ${productB.brand}</span></div>
+      <h4>${productB.name}</h4>
+      <p>${productB.description}</p>
+      <ul>${productB.features.map(f => `<li>✓ ${f}</li>`).join('')}</ul>
+      <div class="tag" style="margin-top:12px;"><i class="fas fa-star" style="color:gold;"></i> Rating: ${productB.rating}</div>
+    `;
+  }
+
+  function populateCompareSelectors() {
+    const selectA = document.getElementById('compare-select-a');
+    const selectB = document.getElementById('compare-select-b');
+    compareOptions.forEach(item => {
+      const optionA = document.createElement('option');
+      optionA.value = item.id;
+      optionA.textContent = item.name;
+      selectA.appendChild(optionA);
+      const optionB = document.createElement('option');
+      optionB.value = item.id;
+      optionB.textContent = item.name;
+      selectB.appendChild(optionB);
+    });
+    selectA.value = compareOptions[0].id;
+    selectB.value = compareOptions[1].id;
+    renderSelectedCompare();
+  }
+
+  populateCompareSelectors();
+</script>
+</body>
+</html>

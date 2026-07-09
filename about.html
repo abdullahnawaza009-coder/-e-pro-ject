@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Universal Stationery</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Background image set for the Our Story section */
+    .page-hero {
+      background-image: url('images/07.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 100px 20px;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    /* Optional: Adding a dark overlay for text readability if the image is light */
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .page-hero h1, .page-hero p {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div id="nav-container"></div>
+<div id="cart-container"></div>
+<div id="search-container"></div>
+
+<div class="page-hero">
+  <h1>Our Story</h1>
+  <p>Crafting quality stationery for Pakistan since 2005</p>
+</div>
+
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Home</a> &rsaquo; About Us
+  </div>
+</div>
+
+<div class="page-section">
+  <div class="about-grid">
+    <div class="about-image">
+      <img src="images/07.png" alt="Universal Stationery Store" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    </div>
+    
+    <div class="about-text">
+      <h2>We Believe in the <span>Power of Writing</span></h2>
+      <p>Universal Stationery was founded with a single belief: every person deserves access to tools that help their ideas flow. From the first-grader tracing letters to the executive signing contracts, we make stationery for every milestone.</p>
+      <p>Starting from a small warehouse in Karachi, we've grown into a nationwide brand trusted by schools, offices, artists, and creators across Pakistan. Our team carefully sources and tests every product to ensure it meets our exacting standards.</p>
+      <p>We work directly with manufacturers to deliver premium quality at fair prices — no middlemen, no compromises.</p>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-num">18+</div>
+          <div class="stat-label">Years in Business</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-heading" style="margin-top:64px;">
+    <h2>Our Values</h2>
+    <div class="heading-line"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-bottom:56px;">
+    <div style="padding:28px;border:1px solid var(--gray-border);border-radius:8px;border-top:4px solid var(--red);">
+      <h3 style="font-family:var(--font-head);font-weight:700;font-size:16px;margin-bottom:8px;">Quality First</h3>
+      <p style="font-size:13px;color:var(--gray-text);line-height:1.7;">Every product passes our in-house quality audit before it reaches your hands.</p>
+    </div>
+    <div style="padding:28px;border:1px solid var(--gray-border);border-radius:8px;border-top:4px solid var(--red);">
+      <h3 style="font-family:var(--font-head);font-weight:700;font-size:16px;margin-bottom:8px;">Trusted Relationships</h3>
+      <p style="font-size:13px;color:var(--gray-text);line-height:1.7;">We build lasting relationships — with our suppliers, our customers, and the communities we serve.</p>
+    </div>
+    <div style="padding:28px;border:1px solid var(--gray-border);border-radius:8px;border-top:4px solid var(--red);">
+      <h3 style="font-family:var(--font-head);font-weight:700;font-size:16px;margin-bottom:8px;">Responsible Practice</h3>
+      <p style="font-size:13px;color:var(--gray-text);line-height:1.7;">We prioritize non-toxic formulations, responsible packaging, and fair labor conditions.</p>
+    </div>
+    <div style="padding:28px;border:1px solid var(--gray-border);border-radius:8px;border-top:4px solid var(--red);">
+      <h3 style="font-family:var(--font-head);font-weight:700;font-size:16px;margin-bottom:8px;">Always Improving</h3>
+      <p style="font-size:13px;color:var(--gray-text);line-height:1.7;">We listen to our customers and continuously refine our products.</p>
+    </div>
+  </div>
+
+  <div style="position:relative; margin-bottom:56px; text-align:center;">
+    <a href="index.html" style="display:block; text-decoration:none;">
+      <img src="images/07.png" alt="Ready to Create" style="width: 100%; max-width: 100%; border-radius: 12px; display: block;">
+      
+      <div style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%);">
+        <button style="padding:12px 30px; background-color:white; color:var(--red); border:none; border-radius:5px; font-weight:bold; cursor:pointer; font-size:16px;">
+          Shop Now
+        </button>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div id="footer-container"></div>
+
+<script src="partials.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('nav-container').innerHTML = getNavHTML('about');
+  document.getElementById('cart-container').innerHTML = getCartHTML();
+  document.getElementById('search-container').innerHTML = getSearchHTML();
+  document.getElementById('footer-container').innerHTML = getFooterHTML();
+</script>
+</body>
+</html>
+
